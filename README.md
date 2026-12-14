@@ -2,7 +2,7 @@
 
 **Live Studio (Editorial Light Mode + Moon Night Toggle):** https://bryanphandhy.github.io/solana-pulse-desk/  
 **Live Standalone Chart Embed Example (`<iframe>` ready):** https://bryanphandhy.github.io/solana-pulse-desk/?embed=treasury&asset=solana  
-**Demo Video (HD, ~2 min):** *(Linked in Superteam submission & on [@BryanPhanMF](https://x.com/BryanPhanMF))*  
+**Demo Video (HD, 2m 08s):** https://x.com/BryanPhanMF/status/2132376067612856493  
 **Track:** CoinGecko *Long Tail* Hackathon — **Analytics, Data & Media**  
 **License:** MIT · **Runtime Dependencies:** `0` (`Node >= 20`, pure ESM + zero-dependency editorial SVG chart engine) · **Tests:** `30 / 30` passing
 
