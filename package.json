@@ -1,0 +1,25 @@
+{
+  "name": "solana-pulse-desk",
+  "version": "1.0.0",
+  "description": "Live Solana Data Journalism & Research Studio: Public Treasury SOL/BTC/ETH Crash-Cushion Stress Lab, Launchpad Survival Curves, Narrative Rotation & Drop-In Live Chart Embeds powered by CoinGecko API.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check server.mjs && node --check src/math/analytics.js && node --check src/charts.js && node --check src/api/client.js && node --check src/app.js && npm test"
+  },
+  "keywords": [
+    "solana",
+    "coingecko",
+    "analytics",
+    "data-journalism",
+    "treasury",
+    "launchpad-survival",
+    "embeddable-charts",
+    "research"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

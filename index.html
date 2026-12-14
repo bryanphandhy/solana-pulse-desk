@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solana Pulse Desk — Public Treasury Risk, Launchpad Survival &amp; Live Chart Embeds</title>
+  <meta name="description" content="Live Solana data journalism studio: Public SOL/BTC/ETH Treasury Crash-Cushion Stress Lab, Launchpad Liquidity Survival Curves, Narrative Rotation & Drop-In Live Chart Embeds powered by CoinGecko API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <!-- Standalone <iframe> Embed Container (activated when ?embed=treasury|survival|narrative) -->
+  <div id="embedRoot" class="embed-root hidden"></div>
+
+  <div id="mainApp">
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">SP</div>
+          <div>
+            <div class="brand-title">Solana Pulse Desk</div>
+            <div class="brand-tag">Data Journalism · Treasury Risk · Launchpad Survival · Live Embeds</div>
+          </div>
+        </div>
+        <div class="masthead-right">
+          <span id="solanaPulsePill" class="pulse-pill mono">Solana Mainnet: Live</span>
+          <a class="cg-badge" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">
+            <span class="cg-dot"></span>Data by CoinGecko API
+          </a>
+          <button id="btnApiModal" class="btn-icon" type="button" title="Optional CoinGecko API Key">⚙️</button>
+          <button id="btnTheme" class="btn-icon" type="button" title="Toggle Light / Dark Mode">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container desk-shell">
+      <section class="desk-hero">
+        <div class="kicker">LIVE SOLANA RESEARCH BRIEFING · ZERO-DEPENDENCY OPEN DATA STUDIO</div>
+        <h1>Show what the on-chain numbers <span class="editorial-accent">actually mean.</span></h1>
+        <p class="lead">
+          Stress-test public corporate SOL, BTC &amp; ETH treasuries against crash scenarios, measure real Solana launchpad liquidity survival curves, track 24h narrative rotation, and drop live auto-updating charts straight into newsletters or X threads.
+        </p>
+
+        <nav class="desk-tabs" role="tablist" aria-label="Research Desks">
+          <button class="desk-tab active" data-tab="treasury" role="tab" aria-selected="true" type="button">🏛️ Public Treasury Risk</button>
+          <button class="desk-tab" data-tab="survival" role="tab" aria-selected="false" type="button">📈 Launchpad Survival</button>
+          <button class="desk-tab" data-tab="narrative" role="tab" aria-selected="false" type="button">🧭 Narrative Rotation</button>
+          <button class="desk-tab" data-tab="studio" role="tab" aria-selected="false" type="button">✍️ Writer’s Embed Studio</button>
+        </nav>
+      </section>
+
+      <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+      <!-- ==================== TAB 1: PUBLIC TREASURY RISK LAB ==================== -->
+      <section id="panel-treasury" class="desk-panel active" role="tabpanel">
+        <div class="control-bar">
+          <div class="seg-group" role="group" aria-label="Treasury asset">
+            <button class="seg-btn active" data-asset="solana" type="button">Solana (SOL)</button>
+            <button class="seg-btn" data-asset="bitcoin" type="button">Bitcoin (BTC)</button>
+            <button class="seg-btn" data-asset="ethereum" type="button">Ethereum (ETH)</button>
+          </div>
+
+          <div class="slider-wrap">
+            <label for="stressSlider">Price Stress Test: <strong id="stressLabel" class="mono">0% (Live Spot)</strong></label>
+            <input id="stressSlider" type="range" min="-60" max="100" step="5" value="0" />
+          </div>
+
+          <div class="action-row">
+            <button id="btnDownloadTreasurySvg" class="btn-soft" type="button">Download SVG</button>
+            <button id="btnExportTreasuryCsv" class="btn-soft" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <article class="insight-box">
+          <div class="insight-tag">EDITORIAL FINDING</div>
+          <h2 id="treasuryHeadline">Loading live CoinGecko public treasury disclosures…</h2>
+          <p id="treasuryInsight">Calculating entry cost basis, crash cushions, and Herfindahl-Hirschman concentration…</p>
+        </article>
+
+        <div id="treasuryKpis" class="kpi-row"></div>
+
+        <div class="chart-card">
+          <div id="treasuryChartHost" class="svg-host"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Public Corporate Treasury Ledger</h3>
+            <span class="muted-small">Undisclosed cost basis rows marked transparently (never fabricated)</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Ticker</th>
+                  <th class="num">Holdings</th>
+                  <th class="num">Stressed Value</th>
+                  <th class="num">Avg Entry</th>
+                  <th class="num">Crash Cushion</th>
+                  <th class="num">PnL %</th>
+                  <th class="num">Risk</th>
+                </tr>
+              </thead>
+              <tbody id="treasuryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: LAUNCHPAD SURVIVAL STUDY ==================== -->
+      <section id="panel-survival" class="desk-panel" role="tabpanel">
+        <div class="control-bar">
+          <div class="seg-group" role="group" aria-label="Liquidity Survival Threshold">
+            <span class="seg-label">Survival Bar:</span>
+            <button class="seg-btn thresh-btn" data-tvl="10000" type="button">≥ $10K TVL</button>
+            <button class="seg-btn thresh-btn active" data-tvl="50000" type="button">≥ $50K TVL</button>
+            <button class="seg-btn thresh-btn" data-tvl="250000" type="button">≥ $250K TVL</button>
+            <button class="seg-btn thresh-btn" data-tvl="1000000" type="button">≥ $1M TVL</button>
+          </div>
+          <div class="action-row">
+            <button id="btnDownloadSurvivalSvg" class="btn-soft" type="button">Download SVG</button>
+            <button id="btnExportSurvivalCsv" class="btn-soft" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <article class="insight-box">
+          <div class="insight-tag">COHORT ATTRITION STUDY</div>
+          <h2 id="survivalHeadline">Loading live Solana launchpad cohorts…</h2>
+          <p id="survivalInsight">Comparing fresh &lt;1h bonding curves against 1d–7d, 7d–30d, and mature 30d+ DEX pools…</p>
+        </article>
+
+        <div id="survivalKpis" class="kpi-row"></div>
+
+        <div class="chart-card">
+          <div id="survivalChartHost" class="svg-host"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Launchpad &amp; DEX Survival Leaderboard</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Launchpad / DEX</th>
+                    <th class="num">Pools</th>
+                    <th class="num">Survival %</th>
+                    <th class="num">Median TVL</th>
+                    <th class="num">24h Vol</th>
+                    <th class="num">Vol/TVL</th>
+                  </tr>
+                </thead>
+                <tbody id="dexTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Most Active Tracked Pools (Verifiable)</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Pool</th>
+                    <th>Launchpad</th>
+                    <th class="num">TVL</th>
+                    <th class="num">24h Vol</th>
+                    <th class="num">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="poolSampleBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: NARRATIVE ROTATION ==================== -->
+      <section id="panel-narrative" class="desk-panel" role="tabpanel">
+        <div class="control-bar">
+          <div class="muted-small">Live sector rotation across CoinGecko’s 785 tracked categories filtered to core Solana &amp; crypto narratives</div>
+          <div class="action-row">
+            <button id="btnDownloadNarrativeSvg" class="btn-soft" type="button">Download SVG</button>
+            <button id="btnExportNarrativeCsv" class="btn-soft" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <article class="insight-box">
+          <div class="insight-tag">SECTOR ROTATION DESK</div>
+          <h2 id="narrativeHeadline">Loading live CoinGecko sector market caps…</h2>
+          <p id="narrativeInsight">Measuring 24h momentum, dollar flows, and volume-to-market-cap capital velocity…</p>
+        </article>
+
+        <div id="narrativeKpis" class="kpi-row"></div>
+
+        <div class="chart-card">
+          <div id="narrativeChartHost" class="svg-host"></div>
+        </div>
+
+        <div class="card">
+          <h3>Sector Flow &amp; Velocity Breakdown</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Narrative Sector</th>
+                  <th class="num">Market Cap</th>
+                  <th class="num">24h Change</th>
+                  <th class="num">Est. 24h Flow</th>
+                  <th class="num">24h Volume</th>
+                  <th class="num">Turnover</th>
+                </tr>
+              </thead>
+              <tbody id="narrativeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: WRITER'S EMBED & BRIEFING STUDIO ==================== -->
+      <section id="panel-studio" class="desk-panel" role="tabpanel">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>1. Drop-In Live Chart Embeds for Writers</h3>
+              <button id="btnCopyEmbedCode" class="btn-primary" type="button">Copy &lt;iframe&gt;</button>
+            </div>
+            <p class="muted-small">Embed auto-updating CoinGecko-powered charts in Substack, Ghost, Notion, or blogs. Charts refresh live whenever readers open your article.</p>
+            <div class="seg-group" style="margin-bottom:12px;">
+              <button class="seg-btn embed-pick active" data-embed="treasury" type="button">Treasury Risk</button>
+              <button class="seg-btn embed-pick" data-embed="survival" type="button">Launchpad Survival</button>
+              <button class="seg-btn embed-pick" data-embed="narrative" type="button">Narrative Rotation</button>
+            </div>
+            <textarea id="embedCodeBox" class="code-area mono" rows="4" readonly></textarea>
+            <div class="action-row" style="margin-top:10px;">
+              <a id="btnOpenEmbedStandalone" class="btn-soft" href="./?embed=treasury&asset=solana" target="_blank" rel="noopener">Preview Standalone Embed ↗</a>
+            </div>
+            <div id="embedPreviewHost" class="svg-host" style="margin-top:14px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>2. Auto-Written Substack Note &amp; X Thread</h3>
+              <div class="action-row">
+                <button id="btnCopyMarkdown" class="btn-primary" type="button">Copy Markdown</button>
+                <button id="btnCopyThread" class="btn-soft" type="button">Copy X Thread</button>
+              </div>
+            </div>
+            <p class="muted-small">Every figure below is synthesized strictly from live loaded CoinGecko data — zero hallucinations, ready to publish.</p>
+            <label class="field-lbl" for="markdownDraft">Substack / Newsletter Markdown</label>
+            <textarea id="markdownDraft" class="code-area mono" rows="10" readonly></textarea>
+            <label class="field-lbl" for="threadDraft" style="margin-top:12px;">5-Post X Thread (each ≤ 275 chars)</label>
+            <textarea id="threadDraft" class="code-area mono" rows="10" readonly></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div><strong>Solana Pulse Desk</strong> · Open-Source MIT Data Journalism Studio · Zero External Dependencies</div>
+        <div class="footer-right">
+          <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Powered by CoinGecko API</a>
+          <span>·</span>
+          <span id="footerTelemetry" class="mono">Tier: PUBLIC · Live: 0 · Cache: 0</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Optional CoinGecko Key Modal -->
+  <div id="apiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <h3 id="apiModalTitle">CoinGecko API Settings (Optional)</h3>
+        <button id="btnCloseApiModal" class="btn-icon" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="muted-small">Works free out-of-the-box via public CoinGecko &amp; GeckoTerminal APIs with SWR caching. Optional Demo/Pro keys stay strictly in browser <code>sessionStorage</code>.</p>
+      <div class="field">
+        <label class="field-lbl" for="cgTierInput">API Tier</label>
+        <select id="cgTierInput" class="input">
+          <option value="public">Public Free (No Key Needed)</option>
+          <option value="demo">CoinGecko Demo Key</option>
+          <option value="pro">CoinGecko Analyst / Pro Key</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-lbl" for="cgKeyInput">API Key (session-only)</label>
+        <input id="cgKeyInput" class="input mono" type="password" placeholder="Optional CG-..." autocomplete="off" />
+      </div>
+      <div class="modal-actions">
+        <button id="btnClearApiKey" class="btn-soft" type="button">Reset Free</button>
+        <button id="btnSaveApiKey" class="btn-primary" type="button">Save Session</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
