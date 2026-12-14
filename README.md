@@ -1,7 +1,9 @@
 # Solana Pulse Desk — Live Data Journalism, Treasury Risk & Launchpad Survival Studio
 
-**Live Studio (Editorial Light Mode + Moon Night Toggle):** https://bryanphandhy.github.io/solana-pulse-desk/  
-**Live Standalone Chart Embed Example (`<iframe>` ready):** https://bryanphandhy.github.io/solana-pulse-desk/?embed=treasury&asset=solana  
+**Live Production Studio (Vercel + Edge CoinGecko Cache + Live `/api/card` SVG Engine):** https://solana-pulse-desk.vercel.app/  
+**Live Standalone `<iframe>` Chart Embed:** https://solana-pulse-desk.vercel.app/?embed=treasury&asset=solana  
+**Live Dynamic SVG Image Endpoint (for Substack / Markdown / Blogs):** `https://solana-pulse-desk.vercel.app/api/card?chart=treasury&asset=solana` ([Published Investigation](./INVESTIGATION.md))  
+**GitHub Pages Mirror:** https://bryanphandhy.github.io/solana-pulse-desk/  
 **Demo Video (HD, 2m 08s):** https://x.com/BryanPhanMF/status/2132376067612856493  
 **Track:** CoinGecko *Long Tail* Hackathon — **Analytics, Data & Media**  
 **License:** MIT · **Runtime Dependencies:** `0` (`Node >= 20`, pure ESM + zero-dependency editorial SVG chart engine) · **Tests:** `30 / 30` passing

@@ -237,6 +237,11 @@
             <textarea id="embedCodeBox" class="code-area mono" rows="4" readonly></textarea>
             <div class="action-row" style="margin-top:10px;">
               <a id="btnOpenEmbedStandalone" class="btn-soft" href="./?embed=treasury&asset=solana" target="_blank" rel="noopener">Preview Standalone Embed ↗</a>
+              <a class="btn-soft" href="./api/card?chart=treasury&asset=solana" target="_blank" rel="noopener">Live Dynamic SVG Card ↗</a>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label class="field-lbl" for="svgMarkdownBox">Live Auto-Updating Markdown Image (for Substack / GitHub / Notion)</label>
+              <input id="svgMarkdownBox" class="input mono" type="text" readonly value="![Live SOL Treasuries](https://solana-pulse-desk.vercel.app/api/card?chart=treasury&asset=solana)" />
             </div>
             <div id="embedPreviewHost" class="svg-host" style="margin-top:14px;"></div>
           </div>

@@ -120,8 +120,22 @@ async function fetchCached(key, url, { ttlMs = 120_000, queue = cgQueue, headers
   return p;
 }
 
+function isVercelRuntime() {
+  try {
+    return typeof location !== 'undefined' && /\.vercel\.app$/i.test(location.hostname);
+  } catch {
+    return false;
+  }
+}
+
 function cgUrl(pathAndQuery) {
   const { key, tier } = getApiConfig();
+  if (isVercelRuntime()) {
+    const [rawPath, rawQuery = ''] = pathAndQuery.split('?');
+    const sep = rawQuery ? '&' : '';
+    const headers = key ? (tier === 'pro' ? { 'x-cg-pro-api-key': key } : { 'x-cg-demo-api-key': key }) : {};
+    return { url: `/api/cg?host=cg&path=${encodeURIComponent(rawPath)}${sep}${rawQuery}`, headers };
+  }
   if (key && tier === 'pro') {
     return { url: `https://pro-api.coingecko.com/api/v3${pathAndQuery}`, headers: { 'x-cg-pro-api-key': key } };
   }
@@ -129,6 +143,15 @@ function cgUrl(pathAndQuery) {
     url: `https://api.coingecko.com/api/v3${pathAndQuery}`,
     headers: key ? { 'x-cg-demo-api-key': key } : {},
   };
+}
+
+function gtUrl(pathAndQuery) {
+  if (isVercelRuntime()) {
+    const [rawPath, rawQuery = ''] = pathAndQuery.split('?');
+    const sep = rawQuery ? '&' : '';
+    return `/api/cg?host=gt&path=${encodeURIComponent(rawPath)}${sep}${rawQuery}`;
+  }
+  return `https://api.geckoterminal.com/api/v2${pathAndQuery}`;
 }
 
 export async function fetchPublicTreasury(asset = 'solana') {
@@ -143,9 +166,9 @@ export async function fetchCategories() {
 }
 
 export async function fetchSolanaLaunchpadPools() {
-  const nRes = await fetchCached('gt_new_sol', 'https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1', { ttlMs: 120_000, queue: gtQueue, retries: 2 });
-  const tRes = await fetchCached('gt_trend_sol', 'https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1', { ttlMs: 120_000, queue: gtQueue, retries: 2 });
-  const topRes = await fetchCached('gt_top_sol', 'https://api.geckoterminal.com/api/v2/networks/solana/pools?page=1', { ttlMs: 180_000, queue: gtQueue, retries: 2 });
+  const nRes = await fetchCached('gt_new_sol', gtUrl('/networks/solana/new_pools?page=1'), { ttlMs: 120_000, queue: gtQueue, retries: 2 });
+  const tRes = await fetchCached('gt_trend_sol', gtUrl('/networks/solana/trending_pools?page=1'), { ttlMs: 120_000, queue: gtQueue, retries: 2 });
+  const topRes = await fetchCached('gt_top_sol', gtUrl('/networks/solana/pools?page=1'), { ttlMs: 180_000, queue: gtQueue, retries: 2 });
   return {
     ok: nRes.ok || tRes.ok || topRes.ok,
     newPools: nRes.ok && Array.isArray(nRes.data?.data) ? nRes.data.data : [],
