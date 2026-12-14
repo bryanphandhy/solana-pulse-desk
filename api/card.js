@@ -5,7 +5,7 @@
  * Fetches live CoinGecko data at request time and renders a publication-grade FT/OWID SVG chart
  * cached on Vercel's Edge CDN (`s-maxage=120`) so writers can embed live <img> charts anywhere!
  */
-import { analyzePublicTreasuries, analyzeLaunchpadSurvival, analyzeNarrativeRotation } from '../src/math/analytics.js';
+import { analyzeTreasuryCohort, analyzeLaunchpadSurvival, analyzeNarrativeRotation } from '../src/math/analytics.js';
 import { renderTreasuryChartSvg, renderSurvivalChartSvg, renderNarrativeChartSvg } from '../src/charts.js';
 
 export default async function handler(req, res) {
@@ -29,19 +29,22 @@ export default async function handler(req, res) {
         fetch('https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1', { headers, signal: AbortSignal.timeout(10000) }),
         fetch('https://api.geckoterminal.com/api/v2/networks/solana/pools?page=1', { headers, signal: AbortSignal.timeout(10000) }),
       ]);
-      const pools = [
-        ...((await nRes.json())?.data || []),
-        ...((await tRes.json())?.data || []),
-        ...((await topRes.json())?.data || []),
-      ];
-      const analysis = analyzeLaunchpadSurvival(pools, { minSurvivalTvlUsd: 50000 });
+      const nJson = nRes.ok ? await nRes.json() : {};
+      const tJson = tRes.ok ? await tRes.json() : {};
+      const topJson = topRes.ok ? await topRes.json() : {};
+      const analysis = analyzeLaunchpadSurvival({
+        newPools: nJson?.data || [],
+        trendingPools: tJson?.data || [],
+        topPools: topJson?.data || [],
+        thresholdUsd: 50000,
+      });
       svg = renderSurvivalChartSvg(analysis, { dark });
     } else if (chart === 'narrative') {
       const r = await fetch('https://api.coingecko.com/api/v3/coins/categories?order=market_cap_desc', {
         headers: { Accept: 'application/json', 'User-Agent': 'SolanaPulseDesk/2.0' },
         signal: AbortSignal.timeout(10000),
       });
-      const cats = await r.json();
+      const cats = r.ok ? await r.json() : [];
       const analysis = analyzeNarrativeRotation(Array.isArray(cats) ? cats : []);
       svg = renderNarrativeChartSvg(analysis, { dark });
     } else {
@@ -50,7 +53,14 @@ export default async function handler(req, res) {
         signal: AbortSignal.timeout(10000),
       });
       const payload = await r.json();
-      const analysis = analyzePublicTreasuries(payload, { asset, stressShockPct: shock });
+      const analysis = analyzeTreasuryCohort({
+        asset,
+        companies: Array.isArray(payload?.companies) ? payload.companies : [],
+        totalHoldings: Number(payload?.total_holdings || 0),
+        totalValueUsd: Number(payload?.total_value_usd || 0),
+        supplyPct: Number(payload?.market_cap_dominance || 0),
+        stressShockPct: shock,
+      });
       svg = renderTreasuryChartSvg(analysis, { dark });
     }
 
